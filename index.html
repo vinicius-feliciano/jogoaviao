@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Flight - Voo da Matemática</title>
+    <meta name="description" content="Um jogo educativo 2D onde você pilota um avião moderno e resolve contas matemáticas desviando de nuvens com respostas erradas e colidindo com a nuvem correta!">
+    <!-- Fontes Modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Canvas do Jogo para renderização 60FPS -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- TELA INICIAL -->
+        <div id="startScreen" class="overlay active">
+            <div class="card glass">
+                <div class="logo-area">
+                    <span class="badge">Mini Game Educativo 2D</span>
+                    <h1 class="logo-title">Math <span class="accent">Flight</span></h1>
+                    <p class="subtitle">Decole em uma aventura matemática emocionante!</p>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Como Jogar:</h3>
+                    <ul>
+                        <li>
+                            <span class="key-icon">↑</span> <span class="key-icon">↓</span> ou 
+                            <span class="key-icon">W</span> <span class="key-icon">S</span>
+                            Mova o avião para cima e para baixo.
+                        </li>
+                        <li>
+                            <span class="key-icon">←</span> <span class="key-icon">→</span> ou 
+                            <span class="key-icon">A</span> <span class="key-icon">D</span>
+                            Mova para frente e para trás para desviar ou acelerar.
+                        </li>
+                        <li>
+                            <span class="badge-target correct">✓</span> Colida com a nuvem que tem a <strong>resposta correta</strong> da conta exibida no topo.
+                        </li>
+                        <li>
+                            <span class="badge-target wrong">✗</span> Desvie das nuvens com as <strong>respostas incorretas</strong>.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="controls-panel">
+                    <button id="startButton" class="btn btn-primary">Iniciar Voo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HUD DO JOGO (Visível enquanto joga) -->
+        <div id="gameHud" class="hud">
+            <div class="hud-item glass score-box">
+                <span class="hud-label">PONTOS</span>
+                <span id="scoreDisplay" class="hud-value">000</span>
+            </div>
+
+            <div id="mathEquationContainer" class="hud-item glass equation-box">
+                <span class="hud-label">CALCULE E COLIDA</span>
+                <div id="equationDisplay" class="equation-value">5 + 3 = ?</div>
+            </div>
+
+            <div class="hud-item glass lives-box">
+                <span class="hud-label">VIDAS</span>
+                <div id="livesContainer" class="lives-hearts">
+                    <!-- Corações serão adicionados dinamicamente via JS ou mantidos aqui para fallback -->
+                    <span class="heart active" data-index="1">♥</span>
+                    <span class="heart active" data-index="2">♥</span>
+                    <span class="heart active" data-index="3">♥</span>
+                    <span class="heart active" data-index="4">♥</span>
+                    <span class="heart active" data-index="5">♥</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA DE GAME OVER -->
+        <div id="gameOverScreen" class="overlay">
+            <div class="card glass error-glow">
+                <h2 class="gameover-title">Fim de Voo!</h2>
+                <p class="gameover-sub">O avião esgotou o combustível de vidas.</p>
+
+                <div class="results-container">
+                    <div class="result-block">
+                        <span class="result-label">PONTUAÇÃO FINAL</span>
+                        <span id="finalScore" class="result-value">0</span>
+                    </div>
+                    <div class="result-block highlight">
+                        <span class="result-label">MELHOR RECORDE</span>
+                        <span id="highScore" class="result-value">0</span>
+                    </div>
+                </div>
+
+                <button id="restartButton" class="btn btn-primary restart-btn">Voar Novamente</button>
+            </div>
+        </div>
+        
+        <!-- Alerta Visual de Dano na Tela -->
+        <div id="damageOverlay" class="damage-overlay"></div>
+    </div>
+
+    <!-- Script de Lógica do Jogo -->
+    <script src="script.js"></script>
+</body>
+</html>
